@@ -1,0 +1,513 @@
+/* ============================================================
+   Formularios y diálogos de la portada · SISALUD Guárico
+   Incluye el acceso (login/solicitud) y la consulta pública
+   por cédula. Depende de los tokens de institucional.css.
+
+   ÍNDICE
+   1. Diálogo de acceso
+   2. Consulta pública
+   3. Responsive
+   ============================================================ */
+
+/* ── 1. DIÁLOGO DE ACCESO ── */
+.auth-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(460px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: visible;
+}
+
+.auth-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.auth-dialog[open] { animation: slideUp 0.25s ease; }
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.auth-box {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+}
+
+.auth-head {
+  background: var(--blue);
+  color: var(--white);
+  padding: 1.35rem 1.5rem;
+  text-align: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.auth-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--red);
+  margin: 0 auto 0.75rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  color: var(--white);
+  border: 3px solid var(--yellow);
+}
+
+.auth-head h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.25rem; }
+.auth-head p { font-size: 0.82rem; color: rgba(255, 255, 255, 0.78); }
+
+.auth-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  font-size: 0.85rem;
+  transition: var(--trans);
+}
+
+.auth-close:hover { background: var(--red); }
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.auth-tab {
+  padding: 0.7rem 0.5rem;
+  background: var(--gray-50);
+  color: var(--gray-600);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-right: 1px solid var(--border);
+  transition: var(--trans);
+}
+
+.auth-tab:last-child { border-right: none; }
+.auth-tab:hover { background: var(--blue-lt); color: var(--blue); }
+.auth-tab.active {
+  background: var(--white);
+  color: var(--red);
+  border-bottom: 2px solid var(--red);
+  margin-bottom: -2px;
+}
+
+.auth-body {
+  padding: 1.25rem 1.5rem 1.4rem;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.auth-form { display: flex; flex-direction: column; gap: 0.85rem; }
+.auth-form[hidden] { display: none; }
+
+.auth-field { display: flex; flex-direction: column; gap: 0.3rem; }
+.auth-field label { font-size: 0.8rem; font-weight: 600; color: var(--gray-700); }
+
+.auth-input-wrap { position: relative; display: flex; align-items: center; }
+
+.auth-input-wrap > i {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--gray-400);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.auth-input-wrap input,
+.auth-input-wrap select {
+  width: 100%;
+  padding: 0.6rem 0.9rem 0.6rem 2.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-family: var(--font);
+  color: var(--gray-900);
+  background: var(--white);
+  transition: var(--trans);
+}
+
+.auth-input-wrap select { padding-left: 0.9rem; cursor: pointer; }
+
+.auth-input-wrap input:focus,
+.auth-input-wrap select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0, 36, 125, 0.1);
+}
+
+.auth-input-wrap input::placeholder { color: var(--gray-400); }
+.auth-input-wrap input[type="password"] { padding-right: 2.6rem; }
+
+.ojo-btn {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  color: var(--gray-400);
+  font-size: 0.85rem;
+  padding: 0.2rem;
+  transition: var(--trans);
+}
+
+.ojo-btn:hover { color: var(--blue); }
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.auth-check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  cursor: pointer;
+}
+
+.auth-check input { accent-color: var(--blue); }
+
+.auth-link {
+  background: none;
+  border: 0;
+  color: var(--blue);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0;
+}
+
+.auth-link:hover { text-decoration: underline; }
+
+.btn-auth {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: var(--radius);
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: var(--trans);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-auth:hover { background: var(--red-dk); box-shadow: var(--shadow-md); }
+.btn-auth:disabled { opacity: 0.65; cursor: wait; }
+
+.auth-alert {
+  display: none;
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.auth-alert.show { display: block; }
+
+.auth-alert.error { background: #fdecee; border: 1px solid #f3b8c0; color: #8a1424; }
+.auth-alert.ok { background: #e9f7ef; border: 1px solid #b7e1c5; color: #1b6e3a; }
+
+.auth-note {
+  font-size: 0.74rem;
+  color: var(--gray-600);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.auth-demo {
+  margin-top: 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.75rem;
+  color: var(--gray-700);
+}
+
+.auth-demo summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+
+.auth-demo ul { margin-top: 0.55rem; display: flex; flex-direction: column; gap: 0.35rem; }
+
+.auth-demo li { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+
+.auth-demo code {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.auth-demo .demo-rol { color: var(--gray-500); font-size: 0.7rem; }
+
+/* ── 2. CONSULTA PÚBLICA ── */
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.15rem 0.15rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.12);
+  transition: var(--trans);
+}
+
+.nav-search:focus-within {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.nav-search-icon {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+}
+
+.nav-search input {
+  width: 9.5rem;
+  padding: 0.32rem 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 0.82rem;
+}
+
+.nav-search input::placeholder { color: rgba(255, 255, 255, 0.72); }
+.nav-search input::-webkit-search-cancel-button { filter: invert(1); opacity: 0.7; }
+
+.nav-search-btn {
+  width: 1.85rem;
+  height: 1.85rem;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--yellow);
+  color: var(--blue);
+  font-size: 0.75rem;
+  transition: var(--trans);
+}
+
+.nav-search-btn:hover { background: var(--white); color: var(--red); }
+
+.consulta-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(780px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: visible;
+}
+
+.consulta-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.consulta-dialog[open] { animation: slideUp 0.25s ease; }
+
+.consulta-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+}
+
+.consulta-head {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--blue);
+  color: var(--white);
+  padding: 1rem 1.25rem;
+  flex-shrink: 0;
+}
+
+.consulta-head h2 { font-size: 1.05rem; font-weight: 700; }
+.consulta-head p { margin-top: 0.15rem; font-size: 0.78rem; color: rgba(255, 255, 255, 0.78); }
+
+.consulta-close {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  font-size: 0.85rem;
+  transition: var(--trans);
+}
+
+.consulta-close:hover { background: var(--red); }
+
+.consulta-body {
+  padding: 1.1rem 1.25rem;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.consulta-paciente { margin-bottom: 0.85rem; }
+.consulta-paciente h3 { font-size: 1.02rem; color: var(--gray-900); }
+.consulta-paciente p { margin-top: 0.15rem; font-size: 0.78rem; color: var(--gray-600); }
+
+.consulta-tabla-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.consulta-tabla {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.consulta-tabla th {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid var(--border-blue);
+  background: var(--blue-lt);
+  color: var(--blue);
+  text-align: left;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.consulta-tabla td {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.consulta-tabla tbody tr:last-child td { border-bottom: 0; }
+.consulta-tabla tbody tr:nth-child(even) { background: var(--gray-50); }
+
+.consulta-lote {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.consulta-chip {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.consulta-chip.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+.consulta-chip.pendiente { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+
+.consulta-nota { margin-top: 0.8rem; font-size: 0.72rem; color: var(--gray-500); }
+.consulta-nota i { margin-right: 0.25rem; }
+
+.consulta-empty {
+  padding: 1.2rem 0.5rem;
+  text-align: center;
+  color: var(--gray-600);
+}
+
+.consulta-empty > i { margin-bottom: 0.5rem; font-size: 1.6rem; color: var(--gray-400); }
+.consulta-empty strong { color: var(--gray-900); }
+.consulta-empty-hint { margin-top: 0.4rem; font-size: 0.76rem; color: var(--gray-500); }
+.consulta-error { margin-top: 0.7rem; color: var(--err-text); font-size: 0.76rem; }
+
+.consulta-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.8rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--gray-50);
+  flex-shrink: 0;
+}
+
+.btn-pdf,
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: var(--trans);
+}
+
+.btn-pdf { background: var(--blue); color: var(--white); }
+.btn-pdf:hover { background: var(--blue-md); }
+.btn-secundario { border: 1px solid var(--border); background: var(--white); color: var(--gray-700); }
+.btn-secundario:hover { border-color: var(--border-blue); background: var(--blue-lt); }
+
+/* ── 3. RESPONSIVE ── */
+@media (max-width: 760px) {
+  .nav-right { width: 100%; justify-content: center; }
+  .nav-search { flex: 1 1 100%; max-width: 26rem; }
+  .nav-search input { width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .auth-body { padding: 1rem; }
+
+  .auth-tabs { grid-template-columns: 1fr; }
+
+  .auth-tab { border-right: none; border-bottom: 1px solid var(--border); }
+  .auth-tab.active { margin-bottom: 0; }
+
+  .auth-demo li { flex-direction: column; gap: 0.15rem; }
+
+  .consulta-dialog { width: calc(100vw - 1rem); }
+  .consulta-head { padding: 0.9rem 1rem; }
+  .consulta-body { padding: 0.9rem 1rem; }
+  .consulta-foot { padding: 0.75rem 1rem; }
+  .consulta-foot .btn-pdf,
+  .consulta-foot .btn-secundario { flex: 1 1 auto; justify-content: center; }
+}
